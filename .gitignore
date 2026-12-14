@@ -1,7 +1,7 @@
 __pycache__/
 *.py[cod]
 .venv/
-data/
+/data/
 outputs/
 checkpoints/
 *.ckpt

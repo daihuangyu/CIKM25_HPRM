@@ -1,0 +1,2 @@
+id	pred_text	reference	true_hotwords
+example-1	明天我要坐火车去北经看朋友	明天我要坐火车去北京看朋友	["北京"]
