@@ -6,16 +6,9 @@ CIKM 2025 · [Paper](https://arxiv.org/abs/2508.18295) · [Dataset](https://hugg
 
 H-PRM filters a large hotword list before contextual speech recognition. It compares SAM-BERT phonemic embeddings of first-pass transcripts and candidate hotwords, then scores each cosine similarity matrix with a five-layer CNN. The top candidates can bias SeACo-Paraformer or prompt Whisper and Qwen2-Audio-Instruct.
 
-```mermaid
-flowchart LR
-    A[First-pass ASR text] --> B[Transcript embeddings]
-    C[Hotword list] --> D[Hotword embeddings]
-    B --> E[Cosine similarity matrices]
-    D --> E
-    E --> F[CNN scores]
-    F --> G[Top-N hotwords]
-    G --> H[Contextual ASR]
-```
+![H-PRM system overview showing phonemic embedding, hotword pre-retrieval, and contextual ASR](docs/assets/figure-1.webp)
+
+*H-PRM system overview from [Figure 1 of the paper](https://arxiv.org/html/2508.18295v1#S1.F1).*
 
 ## Quick start
 
