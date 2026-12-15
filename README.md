@@ -2,7 +2,7 @@
 
 **A Pluggable Hotword Pre-Retrieval Module for Various Speech Recognition Systems**
 
-CIKM 2025 · [Paper](https://arxiv.org/abs/2508.18295) · [Dataset](https://huggingface.co/datasets/fizz2026/hprm-eval) · [Citation](#citation)
+**Official implementation** of the CIKM 2025 paper. [Paper](https://arxiv.org/abs/2508.18295) · [Dataset](https://huggingface.co/datasets/fizz2026/hprm-eval) · [Citation](#citation)
 
 H-PRM filters a large hotword list before contextual speech recognition. It compares SAM-BERT phonemic embeddings of first-pass transcripts and candidate hotwords, then scores each cosine similarity matrix with a five-layer CNN. The top candidates can bias SeACo-Paraformer or prompt Whisper and Qwen2-Audio-Instruct.
 
@@ -29,6 +29,23 @@ python -m hprm retrieve \
 
 The [usage guide](docs/usage.md) shows how to generate SAM-BERT features, train the classifier, and run contextual ASR. The [examples](examples/) provide small input files for trying the transcript and hotword formats.
 
+## Evaluation datasets
+
+<a href="https://huggingface.co/datasets/fizz2026/hprm-eval">
+  <img src="docs/assets/hugging-face-dataset.webp" width="520" alt="Open the H-PRM evaluation dataset on Hugging Face">
+</a>
+
+The release contains **6,984 utterances** with original audio, source and evaluation transcripts, first-pass ASR output, and per-utterance hotword labels. Select a subset to browse its recordings and annotations in the Hugging Face viewer.
+
+| Evaluation subset | Utterances |
+| --- | ---: |
+| [AISHELL-1 dev](https://huggingface.co/datasets/fizz2026/hprm-eval/viewer/aishell_dev/test) | 1,319 |
+| [AISHELL-1 test](https://huggingface.co/datasets/fizz2026/hprm-eval/viewer/aishell_test/test) | 781 |
+| [Common Voice 19.0 Mandarin](https://huggingface.co/datasets/fizz2026/hprm-eval/viewer/common_voice_zh/test) | 4,090 |
+| [Common Voice 19.0 English](https://huggingface.co/datasets/fizz2026/hprm-eval/viewer/common_voice_en/test) | 794 |
+
+[Dataset card](https://huggingface.co/datasets/fizz2026/hprm-eval) · [Provenance and export instructions](docs/datasets.md)
+
 ## Repository layout
 
 | Path | Contents |
@@ -39,10 +56,6 @@ The [usage guide](docs/usage.md) shows how to generate SAM-BERT features, train 
 | `hprm/evaluation/` | ASR backends and benchmark metrics |
 | `docs/` | Usage instructions and evaluation data provenance |
 | `examples/` | Example transcript and hotword inputs |
-
-## Evaluation datasets
-
-The release contains 6,984 evaluation utterances from filtered AISHELL-1 development and test subsets and from Mandarin and English subsets of Common Voice 19.0. It includes audio, evaluation references, first-pass transcripts, and hotword annotations. [Hugging Face dataset card](https://huggingface.co/datasets/fizz2026/hprm-eval) · [Data guide and export instructions](docs/datasets.md)
 
 ## Citation
 
